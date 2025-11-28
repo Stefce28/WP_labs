@@ -24,4 +24,9 @@ public class InMemoryChefRepository implements ChefRepository {
         DataHolder.chefs.add(chef);
         return chef;
     }
+
+    @Override
+    public void deleteById(Long id) {
+        DataHolder.chefs.stream().filter(chef -> chef.getId().equals(id)).findFirst();
+    }
 }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Chef</title>
+</head>
+<body>
+<h1>Edit Chef</h1>
+
+<form action="/chefs/edit/{id}" method="post">
+    <label for="firstName">First Name:</label>
+    <input type="text" id="firstName" name="firstName" th:value="${chef.firstName}" required><br><br>
+
+    <label for="lastName">Last Name:</label>
+    <input type="text" id="lastName" name="lastName" th:value="${chef.lastName}" required><br><br>
+
+    <label for="bio">Bio:</label>
+    <textarea id="bio" name="bio" th:text="${chef.bio}" required></textarea><br><br>
+
+    <button type="submit">Update Chef</button>
+</form>
+
+<a href="/chefs">Back to List</a>
+</body>
+</html>

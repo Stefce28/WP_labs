@@ -7,6 +7,7 @@ import mk.ukim.finki.wp.lab.repository.ChefRepository;
 import mk.ukim.finki.wp.lab.repository.DishRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ChefServiceImpl implements ChefService {
@@ -40,4 +41,25 @@ public class ChefServiceImpl implements ChefService {
         return chef;
     }
 
+    @Override
+    public Chef create( String firstName, String lastName, String bio) {
+        Chef chef=new Chef(firstName,lastName,bio);
+        return chefRepository.save(chef);
+    }
+
+    @Override
+    public Chef update(Long id, String firstName, String lastName, String bio) {
+        Chef chef = findById(id);
+        chef.setFirstName(firstName);
+        chef.setLastName(lastName);
+        chef.setBio(bio);
+        return chefRepository.save(chef);
+    }
+
+    @Override
+    public void deleteChefById(Long id) {
+        if (findById(id) != null) {
+            chefRepository.deleteById(id);
+        }
+    }
 }

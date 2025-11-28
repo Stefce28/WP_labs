@@ -29,7 +29,6 @@
         <td th:text="${dish.cuisine}">cuisine</td>
         <td th:text="${dish.preparationTime}">prep time</td>
         <td>
-            <!-- Копче за уредување (оди на формата dish-form.html) -->
             <a th:href="@{/dishes/dish-form/{id}(id=${dish.id})}">Edit</a>
 
             <!-- Копче за бришење -->

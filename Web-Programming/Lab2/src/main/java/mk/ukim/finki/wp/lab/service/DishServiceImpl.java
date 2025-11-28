@@ -45,7 +45,6 @@ public class DishServiceImpl implements DishService {
         existing.setName(name);
         existing.setCuisine(cuisine);
         existing.setPreparationTime(preparationTime);
-
         return dishRepository.save(existing);
     }
 

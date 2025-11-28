@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chefs List</title>
+</head>
+<body>
+<h1>Chefs</h1>
+
+<a href="/chefs/create">Add New Chef</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Bio</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="chef : ${chefs}">
+        <td th:text="${chef.firstName}"></td>
+        <td th:text="${chef.lastName}"></td>
+        <td th:text="${chef.bio}"></td>
+        <td>
+            <a th:href="@{/chefs/edit/{id}(id=${chef.id})}">Edit</a> |
+            <a th:href="@{/chefs/delete/{id}(id=${chef.id})}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
